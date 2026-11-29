@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 980 460" role="img" aria-label="Diagram: Worker, API and Core services each send logs, metrics and traces to Logs, Metrics and Traces collectors, which feed Observability. A sample log box sits above the flows.">
+  <!-- group backgrounds -->
+  <rect x="14" y="18" width="200" height="424" rx="12" fill="none" stroke="var(--line, #d9e1e9)" stroke-width="1.5"/>
+  <text x="114" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted, #5a6b7d)" letter-spacing="1">SERVICES</text>
+  <rect x="606" y="18" width="200" height="424" rx="12" fill="none" stroke="var(--line, #d9e1e9)" stroke-width="1.5"/>
+  <text x="706" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted, #5a6b7d)" letter-spacing="1">TELEMETRY SIGNALS</text>
+
+  <!-- sample log callout -->
+  <g>
+    <rect x="322" y="18" width="236" height="104" rx="8" fill="var(--surface-2, #eef2f5)" stroke="var(--line, #d9e1e9)"/>
+    <text x="440" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink, #141c26)">Sample log line</text>
+    <text x="440" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="var(--ink, #141c26)">2026-11-05</text>
+    <text x="440" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="var(--ink, #141c26)">00:17:20 [info]</text>
+    <text x="440" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="var(--ink, #141c26)">[AutoSync] Disabled.</text>
+  </g>
+  <path d="M 440 122 C 440 150, 640 130, 660 148" class="flow logs" data-signal="logs" fill="none" stroke="var(--logs-line, #d97706)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+  <!-- flows: services -> signals -->
+  <!-- Worker (y~113) -->
+  <path d="M 192 100 C 340 92, 480 92, 630 92" class="flow logs" data-signal="logs" data-service="worker" fill="none" stroke="var(--logs-line, #d97706)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M 192 113 C 360 150, 470 190, 630 216" class="flow metrics" data-signal="metrics" data-service="worker" fill="none" stroke="var(--metrics-line, #0f766e)" stroke-width="2.2"/>
+  <path d="M 192 126 C 360 230, 470 300, 630 340" class="flow traces" data-signal="traces" data-service="worker" fill="none" stroke="var(--traces-line, #2563eb)" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- API (y~230) -->
+  <path d="M 192 216 C 360 180, 470 120, 630 100" class="flow logs" data-signal="logs" data-service="api" fill="none" stroke="var(--logs-line, #d97706)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M 192 230 C 340 230, 480 230, 630 230" class="flow metrics" data-signal="metrics" data-service="api" fill="none" stroke="var(--metrics-line, #0f766e)" stroke-width="2.2"/>
+  <path d="M 192 244 C 360 270, 470 315, 630 340" class="flow traces" data-signal="traces" data-service="api" fill="none" stroke="var(--traces-line, #2563eb)" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Core (y~347) -->
+  <path d="M 192 332 C 360 260, 470 140, 630 104" class="flow logs" data-signal="logs" data-service="core" fill="none" stroke="var(--logs-line, #d97706)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M 192 347 C 360 310, 470 255, 630 238" class="flow metrics" data-signal="metrics" data-service="core" fill="none" stroke="var(--metrics-line, #0f766e)" stroke-width="2.2"/>
+  <path d="M 192 360 C 340 356, 480 352, 630 348" class="flow traces" data-signal="traces" data-service="core" fill="none" stroke="var(--traces-line, #2563eb)" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- signals -> observability -->
+  <path d="M 788 100 C 830 110, 838 160, 852 196" class="flow logs" data-signal="logs" fill="none" stroke="var(--logs-line, #d97706)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M 788 230 L 846 230" class="flow metrics" data-signal="metrics" fill="none" stroke="var(--metrics-line, #0f766e)" stroke-width="3"/>
+  <path d="M 788 348 C 830 338, 838 290, 852 262" class="flow traces" data-signal="traces" fill="none" stroke="var(--traces-line, #2563eb)" stroke-width="3" stroke-dasharray="7 5"/>
+
+  <!-- mid labels -->
+  <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--muted, #5a6b7d)">
+    <text x="400" y="82">logs</text><text x="400" y="176">metrics</text><text x="400" y="282">traces</text>
+  </g>
+
+  <!-- service boxes -->
+  <g class="boxgroup svc-box" data-service="worker" tabindex="0" role="button" aria-label="Highlight Worker flows">
+    <rect x="36" y="82" width="156" height="62" rx="8" fill="var(--surface, #ffffff)" stroke="var(--line, #d9e1e9)" stroke-width="1.5"/>
+    <text x="114" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">Worker</text>
+  </g>
+  <g class="boxgroup svc-box" data-service="api" tabindex="0" role="button" aria-label="Highlight API flows">
+    <rect x="36" y="199" width="156" height="62" rx="8" fill="var(--surface, #ffffff)" stroke="var(--line, #d9e1e9)" stroke-width="1.5"/>
+    <text x="114" y="237" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">API</text>
+  </g>
+  <g class="boxgroup svc-box" data-service="core" tabindex="0" role="button" aria-label="Highlight Core flows">
+    <rect x="36" y="316" width="156" height="62" rx="8" fill="var(--surface, #ffffff)" stroke="var(--line, #d9e1e9)" stroke-width="1.5"/>
+    <text x="114" y="354" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">Core</text>
+  </g>
+  <!-- signal boxes -->
+  <g class="boxgroup sig-box" data-signal="logs">
+    <rect x="630" y="82" width="158" height="62" rx="8" fill="var(--logs-bg, #fef3c7)" stroke="var(--logs-line, #d97706)" stroke-width="1.5"/>
+    <text x="709" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">Logs</text>
+  </g>
+  <g class="boxgroup sig-box" data-signal="metrics">
+    <rect x="630" y="199" width="158" height="62" rx="8" fill="var(--metrics-bg, #ccfbf1)" stroke="var(--metrics-line, #0f766e)" stroke-width="1.5"/>
+    <text x="709" y="237" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">Metrics</text>
+  </g>
+  <g class="boxgroup sig-box" data-signal="traces">
+    <rect x="630" y="316" width="158" height="62" rx="8" fill="var(--traces-bg, #dbeafe)" stroke="var(--traces-line, #2563eb)" stroke-width="1.5"/>
+    <text x="709" y="354" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink, #141c26)">Traces</text>
+  </g>
+  <!-- observability -->
+  <g class="boxgroup">
+    <rect x="848" y="192" width="118" height="76" rx="8" fill="var(--obs-bg, #141c26)"/>
+    <text x="907" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--obs-ink, #fff)">Observ-</text>
+    <text x="907" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--obs-ink, #fff)">ability</text>
+  </g>
+</svg>

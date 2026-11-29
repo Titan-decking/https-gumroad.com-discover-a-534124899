@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="100%" role="img" aria-label="Illustrative line chart of p95 latency rising from about 120 milliseconds, spiking near 480, then settling back">
+  <line x1="36" y1="10" x2="36" y2="122" stroke="var(--line, #d9e1e9)"/>
+  <line x1="36" y1="122" x2="312" y2="122" stroke="var(--line, #d9e1e9)"/>
+  <text x="8" y="30" font-size="10" fill="var(--muted, #5a6b7d)">500</text>
+  <text x="10" y="76" font-size="10" fill="var(--muted, #5a6b7d)">250</text>
+  <text x="22" y="124" font-size="10" fill="var(--muted, #5a6b7d)">0</text>
+  <text x="36" y="140" font-size="10" fill="var(--muted, #5a6b7d)">00:00</text>
+  <text x="268" y="140" font-size="10" fill="var(--muted, #5a6b7d)">00:30</text>
+  <polyline points="36,88 76,84 116,90 156,80 196,34 236,52 276,78 312,82" fill="none" stroke="var(--metrics-line, #0f766e)" stroke-width="2.5"/>
+  <circle cx="196" cy="34" r="4" fill="var(--logs-line, #d97706)"/>
+  <text x="168" y="22" font-size="10.5" font-weight="700" fill="var(--logs, #b45309)">spike ≈480ms</text>
+</svg>
